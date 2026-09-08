@@ -81,12 +81,11 @@ To explore the data interactively, open `notebooks/01_eda_and_exploration.ipynb`
 
 ## Adding a new indicator
 
-The fact table has one fixed column per indicator, so wiring in a new FRED
-series takes three small edits:
-
-1. Add its series ID to `SYMBOLS` in `main.py`.
-2. Add a column for it to `fact_macro_metrics` in `src/database.py`.
-3. Map the new column in `transform_and_load` (`src/ingestion.py`).
+`src/database.py::INDICATORS` is the single source of truth mapping each
+FRED series ID to its `fact_macro_metrics` column — it drives both the
+table schema and the transform/load SQL, and `main.py`'s `SYMBOLS` list is
+derived from it. Wiring in a new series takes one edit: add its FRED series
+ID and desired column name to `INDICATORS`.
 
 ## Design notes
 

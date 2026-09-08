@@ -9,6 +9,13 @@ from pathlib import Path
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 DB_PATH = PROJECT_ROOT / "data" / "macro_analytics.duckdb"
 
+# Single source of truth for tracked series: FRED symbol -> fact_macro_metrics
+# column. Adding an indicator means adding one entry here (see README).
+INDICATORS = {
+    "DGS10": "yield_10y",
+    "DCOILWTICO": "oil_wti",
+}
+
 def get_connection() -> duckdb.DuckDBPyConnection:
     """Establishes and returns a connection to the persistent DuckDB file."""
     # Ensure the data directory exists inside project root
@@ -19,19 +26,13 @@ def init_db() -> None:
     """Initializes the database schema using explicit DDL statements."""
     with get_connection() as con:
         # Using explicit DDL is more professional than letting Pandas infer types
-        con.execute("""
-            CREATE TABLE IF NOT EXISTS staging_macro_indicators (
-                file_date DATE,
-                symbol VARCHAR,
-                value DOUBLE
-            );
-        """)
-        
-        con.execute("""
+        indicator_columns = ",\n                ".join(
+            f"{column} DOUBLE" for column in INDICATORS.values()
+        )
+        con.execute(f"""
             CREATE TABLE IF NOT EXISTS fact_macro_metrics (
                 metric_date DATE PRIMARY KEY,
-                yield_10y DOUBLE,
-                oil_wti DOUBLE,
+                {indicator_columns},
                 updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
             );
         """)

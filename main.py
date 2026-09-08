@@ -1,12 +1,12 @@
 """Entry point for the FRED -> DuckDB analytics pipeline."""
 import logging
 
-from src.database import init_db
+from src.database import INDICATORS, init_db
 from src.ingestion import extract_fred_data, transform_and_load
 
-# Tied 1:1 to the fact_macro_metrics schema (yield_10y, oil_wti) and the
-# column mapping in transform_and_load — see README/CLAUDE.md for how to add one.
-SYMBOLS = ["DGS10", "DCOILWTICO"]
+# Tracked series live in src/database.py::INDICATORS — the single source of
+# truth for both the fact table schema and this symbol list.
+SYMBOLS = list(INDICATORS.keys())
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
 logger = logging.getLogger(__name__)
