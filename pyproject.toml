@@ -1,7 +1,7 @@
 [project]
 name = "01-analytics-pipeline-duckdb"
 version = "0.1.0"
-description = "ELT pipeline that loads macroeconomic indicators from FRED into DuckDB"
+description = "Small Python pipeline that loads daily Treasury yields and oil prices from FRED into DuckDB for analysis in Jupyter"
 readme = "README.md"
 requires-python = ">=3.14"
 dependencies = [
