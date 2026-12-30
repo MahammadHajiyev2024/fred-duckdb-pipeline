@@ -46,8 +46,9 @@ def transform_and_load(raw_df: pd.DataFrame) -> None:
     for symbol in database.INDICATORS:
         raw_df[symbol] = pd.to_numeric(raw_df[symbol], errors="coerce")
 
-    # Sort and fill holiday/weekend gaps safely
-    cleaned_df = raw_df.sort_values("metric_date").ffill()
+    # Sort and fill holiday gaps. limit_area="inside" leaves days after a series'
+    # last published value null instead of repeating stale data.
+    cleaned_df = raw_df.sort_values("metric_date").ffill(limit_area="inside")
 
     # Filter down to the active project window (e.g., 2023 onward)
     cleaned_df = cleaned_df[cleaned_df["metric_date"] >= "2023-01-01"]
