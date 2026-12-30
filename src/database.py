@@ -36,3 +36,10 @@ def init_db() -> None:
                 updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
             );
         """)
+
+        # CREATE TABLE IF NOT EXISTS leaves an existing table untouched, so add
+        # columns for any indicators introduced since it was created.
+        for column in INDICATORS.values():
+            con.execute(
+                f"ALTER TABLE fact_macro_metrics ADD COLUMN IF NOT EXISTS {column} DOUBLE"
+            )

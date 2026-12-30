@@ -82,3 +82,16 @@ def test_new_indicator_only_requires_a_config_change(tmp_path, monkeypatch):
         result = con.execute("SELECT fake_metric FROM fact_macro_metrics").fetchdf()
 
     assert result["fake_metric"].tolist() == [1.23]
+
+
+def test_reloading_an_existing_row_refreshes_updated_at(temp_db):
+    transform_and_load(_raw_df())
+    with get_connection() as con:
+        con.execute("UPDATE fact_macro_metrics SET updated_at = TIMESTAMP '2000-01-01'")
+
+    transform_and_load(_raw_df())
+
+    with get_connection() as con:
+        oldest = con.execute("SELECT MIN(updated_at) FROM fact_macro_metrics").fetchone()[0]
+
+    assert oldest.year > 2000
