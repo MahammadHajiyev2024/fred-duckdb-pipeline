@@ -22,9 +22,7 @@ upsert into a queryable analytical table, no API key required.
 
 ## How it works
 
-```
-FRED CSV endpoints  --->  pandas (clean, align, forward-fill)  --->  DuckDB (upsert)
-```
+![Architecture: main.py extracts two daily series from FRED, cleans them and loads them into a DuckDB table, which the notebook reads](docs/architecture.drawio.svg)
 
 1. **Extract** (`src/ingestion.py::extract_fred_data`) — downloads each
    series directly from FRED's public `fredgraph.csv` endpoint and merges
@@ -60,6 +58,8 @@ src/
 tests/
   conftest.py                          # isolates tests from the real .duckdb file
   test_ingestion.py                    # cleaning, filtering, idempotency
+docs/
+  architecture.drawio.svg              # diagram above, editable in draw.io
 notebooks/
   01_eda_and_exploration.ipynb         # exploratory analysis against the DuckDB file
 data/
