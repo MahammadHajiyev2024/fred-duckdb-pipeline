@@ -1,5 +1,7 @@
 # Small Macroeconomic Analytics Pipeline
 
+[![CI](https://github.com/MahammadHajiyev2024/fred-duckdb-pipeline/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/MahammadHajiyev2024/fred-duckdb-pipeline/actions/workflows/ci.yml)
+
 A small Python pipeline that collects daily US Treasury yields and oil prices, stores them in a DuckDB
 database, and analyzes them in a Jupyter notebook.
 
@@ -71,3 +73,18 @@ column to the table and loads its history. No other code needs to change.
   queries used on time series.
 - **Empty values instead of guesses.** One series is often published a few days after the other. Repeating the
   last value would make old data look current, so those days are left empty.
+
+## Data Source
+
+Both series come from FRED, Federal Reserve Bank of St. Louis. They are in the public domain, with citation
+requested.
+
+- [10-year US Treasury yield](https://fred.stlouisfed.org/series/DGS10): Board of Governors of the Federal
+  Reserve System
+- [WTI crude oil price](https://fred.stlouisfed.org/series/DCOILWTICO): U.S. Energy Information Administration
+
+This project is not affiliated with or endorsed by the Federal Reserve Bank of St. Louis.
+
+## License
+
+The code is released under the [MIT License](LICENSE).
