@@ -56,11 +56,12 @@ def transform_and_load(raw_df: pd.DataFrame) -> None:
     cleaned_df = cleaned_df.rename(columns=database.INDICATORS)
 
     # 2. Leverage DuckDB for an Upsert operation (Idempotency)
+    # updated_at is set explicitly: its column default only applies to new rows.
     # Using 'cleaned_df' directly in the query strings works seamlessly with DuckDB
     columns_sql = ", ".join(["metric_date", *database.INDICATORS.values()])
     with get_connection() as con:
         con.execute(f"""
-            INSERT OR REPLACE INTO fact_macro_metrics ({columns_sql})
-            SELECT {columns_sql}
+            INSERT OR REPLACE INTO fact_macro_metrics ({columns_sql}, updated_at)
+            SELECT {columns_sql}, CURRENT_TIMESTAMP
             FROM cleaned_df;
         """)

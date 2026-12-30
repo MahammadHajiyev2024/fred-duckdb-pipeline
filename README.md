@@ -45,7 +45,7 @@ FRED CSV endpoints  --->  pandas (clean, align, forward-fill)  --->  DuckDB (ups
 | `metric_date`| `DATE`    | Primary key                   |
 | `yield_10y`  | `DOUBLE`  | From `DGS10`                  |
 | `oil_wti`    | `DOUBLE`  | From `DCOILWTICO`             |
-| `updated_at` | `TIMESTAMP` | Set automatically on insert |
+| `updated_at` | `TIMESTAMP` | Set each time the row is loaded |
 
 Schema DDL lives in `src/database.py::init_db`.
 
@@ -85,7 +85,8 @@ To explore the data interactively, open `notebooks/01_eda_and_exploration.ipynb`
 FRED series ID to its `fact_macro_metrics` column — it drives both the
 table schema and the transform/load SQL, and `main.py`'s `SYMBOLS` list is
 derived from it. Wiring in a new series takes one edit: add its FRED series
-ID and desired column name to `INDICATORS`.
+ID and desired column name to `INDICATORS`. On the next run, `init_db` adds the
+column to an existing database and the load backfills its history.
 
 ## Design notes
 
