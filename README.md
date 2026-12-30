@@ -25,6 +25,21 @@ notebook charts both and shows how closely they move together over time.
 3. **Load** adds one row per date. If the date is already in the table, its row is replaced, so the pipeline is
    safe to run again at any time.
 
+## Results
+
+Both charts come from the notebook and cover January 2023 to December 28, 2026.
+
+![Line chart of the 10-year Treasury yield and the WTI oil price from 2023 to 2026](docs/images/yield-vs-oil.png)
+
+Oil fell to about $55 in December 2025, then doubled to a peak of about $115 in April 2026. The 10-year yield
+reached its own high of 5.31% in October 2026.
+
+![Chart of the rolling 30-day correlation between the yield and the oil price, mostly above zero](docs/images/rolling-correlation.png)
+
+This chart shows how closely the two move together over the last 30 weekdays. A value near 1 means they rise
+and fall together, and a value below 0 means they move in opposite directions. The correlation was positive about
+three quarters of the time, but it changed direction often, so one is not a reliable guide to the other.
+
 ## Data Model
 
 The pipeline writes to one table, fact_macro_metrics, with one row per date.
@@ -57,7 +72,7 @@ the notebook works without running the pipeline first.
 | src       | Database setup and the extract, transform and load steps |
 | tests     | Tests, which use a temporary database                 |
 | notebooks | Exploratory analysis and charts                       |
-| docs      | Architecture diagram, editable in draw.io             |
+| docs      | Architecture diagram, editable in draw.io, and charts |
 | data      | The DuckDB database file                              |
 
 ## Adding a New Series
