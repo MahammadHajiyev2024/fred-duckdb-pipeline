@@ -31,7 +31,8 @@ FRED CSV endpoints  --->  pandas (clean, align, forward-fill)  --->  DuckDB (ups
    them into a single dataframe on date.
 2. **Transform** (`src/ingestion.py::transform_and_load`) — coerces values to
    numeric, sorts by date, forward-fills gaps (e.g. weekends/holidays when
-   markets are closed), and restricts the result to `2023-01-01` onward.
+   markets are closed), and restricts the result to `2023-01-01` onward. Days
+   after a series' last published value stay `NULL` until FRED publishes them.
 3. **Load** — upserts into `fact_macro_metrics` via DuckDB's
    `INSERT OR REPLACE`, keyed on `metric_date`, so re-running the pipeline is
    always safe (no duplicate or stale rows).
